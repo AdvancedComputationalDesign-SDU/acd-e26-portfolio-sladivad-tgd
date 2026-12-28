@@ -69,7 +69,7 @@ For the Shifted RGB green chanel being set mod 1 is mostly always active to a sm
 
 
 
-[Selected RGB composition](images/RGB_figure_1.png)
+![Selected RGB composition](images/RGB_figure_1.png)
 
 
 ### Matching Colored Surface
@@ -77,17 +77,17 @@ For the Shifted RGB green chanel being set mod 1 is mostly always active to a sm
 hightmapping based on grayscale composite field hight max set to 0.5
 
 
-[Surface derived from the same composition](images/surface_1.png)
-[Surface derived from the same composition orientation 2](images/surface_2.png)
+![Surface derived from the same composition](images/surface_1.png)
+![Surface derived from the same composition orientation 2](images/surface_2.png)
 
 
 ### Three-Value Parameter Study
 
 order in distance equation can be manipulated if set to a non even integer it results in the shape opening up to the left and bottom. additionally higher orders result in more squared and thinner shapes.
 
-[variation order in equation set to 5](images/RGB_figure_3.png)
-[variation order in equation set to 6](images/RGB_figure_2.png)
-[variation order in equation set to 7](images/RGB_figure_4.png)
+![variation order in equation set to 5](images/RGB_figure_3.png)
+![variation order in equation set to 6](images/RGB_figure_2.png)
+![variation order in equation set to 7](images/RGB_figure_4.png)
 
 ## Development Record
 
@@ -97,10 +97,10 @@ Investigated relation between higher order distances and where these crosses cre
 Before going into the experiment i had an idear that higher orders woud strech the result as generally that happens with circles becomming more rectangular when this happens. though i had little knowlage as to what would happen at uneven numbers of magnitude.
 
 one significant change was deciding not to use inverted graphs instead this gives a significantly different outcome. this result i found to be less pleasing and additionally if a canapy was to be made from it as mentioned in class i was of the oppinion that the current approach would be better.
-[inverted](images/inverted_result.png)
+![inverted](images/inverted_result.png)
 
 Additional changes was made to the size of the canvas as 128 was thought to be too small. noted picture is from when invverted geometry was still used
-[128*128](images/128_figure.png)
+![128*128](images/128_figure.png)
 
 I now understand better the using of numpy when using arays especially since i also breafly considered another way of creating the clover that invluded more line space while rotating, point creation and stacking as i looked into creating random point before deciding ageinst it, distance and trig functions as well as usage of min max and mod wich took me some time to figure out 1 was in numpy and 2 why you cant use the native python comand for them when using the created mesh.
 
