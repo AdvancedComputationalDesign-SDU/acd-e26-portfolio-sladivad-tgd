@@ -13,19 +13,6 @@
 ---
 
 ## Pseudo-Code
-
-
-
-
-
-
-
-*(Provide detailed pseudo-code explaining the logic of your program. Outline your components for heightmap generation, recursive geometry and tessellation, and how they contribute to the final structural canopy.)*
-
-Begin with a short overview of the Grasshopper definition. Which components exchange geometry, and how do your connections serve the design? Sketch the wires or annotate a screenshot if helpful.
-
-For each component, name its matching `.py` file and record its **description**, **inputs**, **outputs** and **assumptions**, then write your own **pseudo-code**. Add a block for any other component you used.
-
 #### Generate Surface
 
 Component 1 (Generate surface):
@@ -183,10 +170,10 @@ Support_tree
 by changing the cngla from 30 to 40 the spread of each branch increases as they now have higher likelyhood of being closest to different nodes on the surface. creating more space filling structures.
 
 Pictures:
-![30 degre front view] (images\30s.png)
-![40 degree front view] (images\30p.png)
-![30 degree perspective] (images\40s.png)
-![d0 degree perspective] (images\40p.png)
+![30 degre front view](images\30s.png)
+![40 degree front view](images\30p.png)
+![30 degree perspective](images\40s.png)
+![d0 degree perspective](images\40p.png)
 
 ### Parameter Tables
 
@@ -195,7 +182,7 @@ Pictures:
 | A | 0.5| 6w, 2d, 20u, 8v| 0.2| 10| 17| 0.92 | 30|
 | B | 0.5| 6w, 2d, 20u, 8v| 0.2| 10| 17 | 0.92 | 40|
 
-![bottom up view] (images\bu.png)
+![bottom up view](images\bu.png)
 
 gap from end to node = 0
 
