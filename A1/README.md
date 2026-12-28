@@ -77,8 +77,8 @@ For the Shifted RGB green chanel being set mod 1 is mostly always active to a sm
 hightmapping based on grayscale composite field hight max set to 0.5
 
 
-![Surface derived from the same composition](images/surface_1.png)
-![Surface derived from the same composition orientation 2](images/surface_2.png)
+![Surface derived from the same composition](images/Surface_1.png)
+![Surface derived from the same composition orientation 2](images/Surface_2.png)
 
 
 ### Three-Value Parameter Study
