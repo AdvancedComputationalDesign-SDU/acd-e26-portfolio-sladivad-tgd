@@ -68,9 +68,9 @@ color is chosen from brown to orange based on depth on a continuous scale in add
 ## Experiments
 these are the 4 experiments with and without atractor and self intersection
 [False False](images/starter_tree.png)
-[True False ](images/starter_tree1.png)
-[False True](images/starter_tree2.png)
-[True True](images/starter_tree3.png)
+[True False ](images/starter_tree_1.png)
+[False True](images/starter_tree_2.png)
+[True True](images/starter_tree_3.png)
 
 ---
 

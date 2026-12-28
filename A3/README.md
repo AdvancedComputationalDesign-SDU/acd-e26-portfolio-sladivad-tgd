@@ -81,9 +81,9 @@ Green=good fit, Red=bad fit (=>0.5)
 Edges:
 White=no change from last picture, Black=new
 
-![0 passes] (images\1x1_0.png)
-![5 passes] (images\1x1_5.png)
-![15 passes] (images\1x1_15.png)
+![0 passes](images\1x1_1.png)
+![5 passes](images\1x1_5.png)
+![15 passes](images\1x1_15.png)
 
 3*2 starting grid:
 
@@ -99,9 +99,9 @@ Green=good fit, Red=bad fit (=>0.5)
 Edges:
 White=no change from last picture, Black=new
 
-![0 passes] (images\3x2_0.png)
-![5 passes] (images\3x2_5.png)
-![15 passes] (images\3x2_15.png)
+![0 passes](images\3x2_1.png)
+![5 passes](images\3x2_5.png)
+![15 passes](images\3x2_15.png)
 
 3*2 starting grid:
 
@@ -117,9 +117,9 @@ Green=good fit, Red=bad fit (=>0.5)
 Edges:
 White=no change from last picture, Black=new
 
-![0 passes] (images\12x8_0.png)
-![5 passes] (images\12x8_5.png)
-![15 passes] (images\12x8_15.png)
+![0 passes](images\12x8_0.png)
+![5 passes](images\12x8_5.png)
+![15 passes](images\12x8_15.png)
 
 More starting resolution results in a more evenly devided grid while using the adaptive paneling with a lower starting resolution results in more variation localy to globaly. this results in there being more panel resolution in area with more curvature and twisting. therefore if a homogenious expression is wanted then a high starting count is preffered but if optimization for production (not having to calculate and cut as many quads) is prefered starting low and using a lot of passes is preferable.
 
