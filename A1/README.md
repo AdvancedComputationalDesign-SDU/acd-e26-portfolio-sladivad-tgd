@@ -124,3 +124,6 @@ stack overflow used to for understanding min and max by looking at thread of ano
 ## References
 
 Stack overflow, teaching material and lecture from L4 +L5
+
+## Code download:
+[Download my Python definition](pattern_generator.py)

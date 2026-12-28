@@ -271,3 +271,6 @@ What Needs Fixing in Your Snippet
 . Outputting a flat list of geometry: If you store dictionaries in pts (which is great for keeping track of i, j, and pt inside your code), remember to extract just the geometry IDs when assigning to attachment_targets.
 
 this was used for debugging and figuring out how to impliment the attachment points.
+
+## Grasshopper definition for download
+[Download my Grasshopper definition](parametric_canopy.gh)

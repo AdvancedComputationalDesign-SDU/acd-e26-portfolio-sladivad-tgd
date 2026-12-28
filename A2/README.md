@@ -132,3 +132,5 @@ gave debugging and advice on how to proceed
 **google search ai**: [https://www.google.com/search]
 
 
+## Code download:
+[Download my Python definition](fractal_generator.py)
