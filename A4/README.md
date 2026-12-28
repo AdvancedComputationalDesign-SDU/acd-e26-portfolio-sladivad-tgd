@@ -110,8 +110,6 @@ Support_tree
 
 ## Technical Explanation
 
-*(Provide a concise explanation of your code. Discuss how your approach generates the final structural canopy and the mathematical principles involved.)*
-
 1. **Heightmap Generation**
    the heightmap is computed by building 2 linspaces (x and y) and combined into meshgrid with np.meshgrid. The elevation is computed using a single vector expression based on both x and y possition and height_scale:
    "z = (np.sin((x - 0.5)**4 - (y - 0.5)**2)+1) * height_scale"
@@ -214,7 +212,6 @@ the using of OOP to group local states into one class makes more complex spatial
 Recursion works best if used with strict stopping criteria souch as max depth (allreaddy known) but also snapping to vertecies and ending when in close proximity
 
 what has yet to be looked into here is inter branch colissions as each branch lacks logic that looks into proximity to other branches. z-hight stopping weirdly with doubely curved surfaces with some inputs. it sometimes overshoots before snapping to vertex and as thus a check for this could be implimented.
----
 
 ## References and AI Acknowledgments
 

@@ -49,7 +49,7 @@ has most definisions in the dictionary as well as printout
 ## Technical Explanation
 
 The process stops in my code if the segments gets to short or if the depth is more then 5 this is as it otherwhise gets verry hard to see the individual branches additionally if there is an intersection between elements they stop at that point and are culled as the other branches continue
----
+
 
 ## Geometric Influences
 
