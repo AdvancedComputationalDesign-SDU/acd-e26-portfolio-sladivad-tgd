@@ -5,7 +5,7 @@
 ## Run Instructions
 
 Opening the File: 
-[Download my Grasshopper definition](adaptive_panelization.gh)
+[Download my Grasshopper definition](adaptive_surface_panelization.gh)
 Launch Rhino 8 or later (required for Python 3 and NumPy support), open Grasshopper (_Grasshopper or use button in UI), and load adaptive_panelization.gh via File > Open Document.
 
 Alternatively use github desktop, right click "adaptive_surface_panelization.gh" and click show in explorer, right click "adaptive_surface_panelization.gh" in explorer and open document via Open with > Rhino 8.
