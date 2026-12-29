@@ -1,63 +1,125 @@
 # Assignment 2: Exploring Fractals through Recursive Geometric Patterns
 
-![Example Fractal](images/a2_brief_image.png)
+![Example Fractal](images/example.png)
 
 ## Objective
 
-Implement a **recursive generator** in Python and use two geometric influences to shape how it grows. Construct lines or polylines with Shapely and render them with Matplotlib. Compare how each influence changes the pattern on its own and how the two interact.
+In this assignment you will implement a **recursive generator** and enrich it with **two geometric influences** that shape how the structure grows in space. You will work with geometric primitives (lines, polylines) using **Shapely** and render the results (e.g., with Matplotlib). The core of the assignment is to **couple recursive growth with spatial rules** such as attraction, repulsion, or a geometric stopping condition to produce expressive, controllable patterns.
 
-You can start with L-system rewriting or use direct recursive branching. Attraction, repulsion, obstacles, and geometric stopping conditions are possible ways to connect your growth rule to its surroundings.
+While the branching or growth approach can be inspired by L-systems, it does not have to be strictly L-system based. You are encouraged to explore recursive generation methods influenced by spatial constraints and geometric rules that govern how the fractal develops and interacts with its environment. This opens opportunities to experiment with recursive branching logic, adaptive scaling, and spatial modulation beyond formal grammar rewriting.
+
+---
 
 ## Table of Contents
 
 - [Learning Goals](#learning-goals)
 - [Tasks](#tasks)
 - [Getting Started](#getting-started)
-- [Implementation Guidance](#implementation-guidance)
+- [Repository Structure](#repository-structure)
+- [Instructions](#instructions)
+- [Advanced Challenges (Optional)](#advanced-challenges-optional)
 - [Submission Guidelines](#submission-guidelines)
+- [Evaluation Criteria](#evaluation-criteria)
 - [Resources](#resources)
 - [Academic Integrity and AI Tool Use](#academic-integrity-and-ai-tool-use)
 - [Contact](#contact)
 
-## Learning Goals
+---
 
-- Design a **recursive generator** and explain how its calls create geometry, pass state to children, and terminate.
-- Use **spatial queries** such as distance or intersection to steer growth with two distinct influences.
-- Use **seeded randomness** and explicit parameters to reproduce a run and compare the influences separately and together.
-- Explain your results through **appearance mapping**, captions, and an account of how the spatial rules shaped the pattern.
+### Learning goals
+
+- Design and implement a recursive generator (e.g., L-system or direct branching) and geometric interpretation pipeline.
+- Combine **recursive rules** with **spatial reasoning** (distance, intersection, fields).
+- Practice recursion, parameterization, and reproducible randomness.
+- Communicate methodology and results clearly.
+- Develop awareness of how spatial rules (fields, attractors, obstacles) can modulate recursive growth processes.
+
+---
 
 ## Tasks
 
-### Implement Your Design
+1. **Implement Recursive Generator**
 
-1. **Define your recursive rule.** Implement the baseline generator, branching rules and stopping conditions yourself in `fractal_generator.py`. Use Shapely lines or polylines. Specify the starting point, initial angle, angle change, length, length scaling factor and recursion depth. Let readers vary these parameters. Explain what one call creates, how children inherit state and why recursion terminates.
-2. **Introduce bounded randomness.** Vary a geometric parameter within a chosen range. Set `params["seed"]` before calling `build_design(params, scene)` and use the supplied `rng` for random draws.
-3. **Add two spatial influences.** Give each influence a distinct geometric role and its own on/off control. For example, one rule could steer branches toward a point while another clips them at an obstacle. Explain each query and response, then explain how the two rules work together. Keep a safe depth limit when a spatial rule also stops growth.
+   - Create a Python script (`fractal_generator.py`) that uses recursive functions to generate fractal patterns. This can be based on L-system–style string rewriting or direct recursive branching logic.
+   - Design and implement the **baseline generator, stopping conditions and branching rules yourself**, as well as the spatial influences below. The starter supplies function definitions and return contracts, not a completed recursive tree. Explain what one call creates, how children inherit state and why recursion terminates.
+   - Use the **Shapely** library to create and manipulate geometric objects, specifically for drawing lines and polylines.
+   - Define the parameters of your fractal explicitly in your script. Examples include:
+     - **Starting Point**: The initial coordinate from which the pattern generation starts.
+     - **Initial Angle**: The starting orientation of the pattern.
+     - **Angle Change**: The angle by which the direction changes at each recursive step.
+     - **Length**: The initial length of the lines drawn.
+     - **Length Scaling Factor**: How the length of lines changes with each recursion.
+     - **Recursion Depth**: The generation level along a branch, starting at `0` for the root; `max_depth` is the highest included level.
+   - Allow customization of these parameters to enable exploration of different fractal patterns.
+   - Incorporate bounded randomness in a geometric parameter and use a fixed seed for reproducibility. Set `params["seed"]` before calling `build_design(params, scene)`. The supplied wrapper creates a fresh local generator and passes it to your generating functions as `rng`; use that argument for random draws. For angular variation, add your own `angle_jitter` setting before using this example:
 
-   - **Attractors and repulsors** steer growth toward or away from a point or region.
-   - **Fields** use a scalar or vector value at the branch position to change its length or direction.
-   - **Region-aware rules** keep growth inside a chosen region or outside it.
-   - **Obstacles and clipping** stop, shorten or prune a branch where it intersects an obstacle.
-   - **Self-avoidance** checks a new segment against existing branches to prevent crossings or overlap.
-   - **Adaptive recursion** uses the local geometry to change the depth of recursion or how many children a branch produces.
+      ```python
+      params["seed"] = 42  # choose and record the seed for this run
+      params["angle_jitter"] = 3.0  # example bound in degrees; choose your own
+      # Inside your generating functions, use their supplied rng argument:
+      variation = rng.uniform(-params["angle_jitter"], params["angle_jitter"])
+      ```
 
-4. **Map appearance to the geometry.** Use Matplotlib to map appearance attributes such as color and stroke thickness to signals such as recursion depth, curvature, or distance to an attractor. Choose colors or gradients that make the signal legible. Export clean, tightly cropped views with axes and margins hidden.
+2. **Geometric Influences**
 
-### Compare Results
+   - Integrate **two distinguishable spatial influences** into your recursive generator. Choose influences with different, meaningful roles in your design, such as attraction toward a point and avoidance of an obstacle. Examples include:
+     - Attractors and Repulsors: Points or regions that pull or push growth directions.
+     - Fields: Scalar or vector fields influencing direction or length.
+     - Region-Aware Rules: Growth constrained within or outside specific areas.
+     - Obstacles/Clipping: Preventing intersections or pruning branches.
+     - Self-Avoidance: Avoiding self-intersections or overlap.
+     - Adaptive Recursion: Modulating recursion depth or branching based on spatial context.
+   - Both influences should meaningfully affect the fractal's structure and appearance. Explain each query and response, then how they work together. Keep a safe depth limit even when using a geometric stopping condition.
 
-Produce **four related outputs** from the same system. Run the baseline with both influences off, then A only, B only, and A + B. Keep the scene and other settings fixed. Compare each influence with the baseline, then explain their combined effect. Your selected final result may be one of the four.
+3. **Generate Distinct Outputs**
 
-### Document Your Work
+   - Produce **four related outputs** from one system: **baseline (both influences off), influence A only, influence B only, and influences A + B together**. Keep the scene and other settings fixed. Compare each influence alone with the baseline, then explain their combined effect. The final result may be one of these outputs.
+   - Save each output as an image in the `images/` folder with descriptive filenames.
+   - Record the parameter sets and random seeds used for each output to ensure reproducibility.
 
-In `README.md`, give pseudo-code for the recursion and a short technical account of the mathematical rules, geometric influences, and appearance mapping. Embed and caption the four figures. Explain what you predicted, what you observed, which result you selected, and how you addressed a challenge.
+4. **Visualization and Appearance Mapping**
+
+   - Use Matplotlib to plot your fractal patterns.
+   - Map visual appearance attributes such as color and stroke thickness to meaningful signals like recursion depth, curvature, or distance to attractors.
+   - Enhance your visualizations with custom color schemes or gradients to improve interpretability and aesthetics.
+   - When saving, export a clean, tight image (not a full UI figure): hide axes/margins and save tightly.
+
+      ```python
+      import matplotlib.pyplot as plt
+      fig, ax = plt.subplots()
+      # ... draw your geometry on ax ...
+      ax.set_aspect('equal', adjustable='box')
+      ax.axis('off')
+      plt.margins(0)
+      plt.savefig('images/output.png', bbox_inches='tight', pad_inches=0, dpi=300)
+      plt.close(fig)
+      ```
+
+5. **Experiments**
+
+   - Use the four-output comparison to explore how each influence and their combination affect the fractal outcome. Record a prediction, the observed effects and your final selection.
+   - Document your observations and insights regarding the interplay between recursive growth and spatial modulation.
+
+6. **Documentation**
+
+   - Write detailed pseudo-code explaining your recursive functions in `README.md` using a similar structure to the template provided in `TEMPLATE.md`.
+   - Provide technical explanations of your algorithms and geometric influences.
+   - Include a short report discussing the process and the mathematical principles behind the fractals you created.
+   - Insert images of your generated fractals into the documentation.
+   - Discuss challenges faced and how you addressed them. Include the template’s **Development Record** and **AI Assistance Record**, or an explicit no-AI statement.
+
+---
 
 ## Getting Started
 
-<a id="prerequisites"></a>
+### Prerequisites
 
-### Environment and First Run
+- **Python 3.x**, using the existing `acd` environment in VS Code
+- **Shapely**
+- **Matplotlib**
+- **NumPy**
 
-Clone your individual assignment repository using GitHub Desktop or the command line. Select the `acd` Python 3 environment in VS Code. A2 runs entirely in this environment using Shapely, Matplotlib and NumPy. From the repository folder, run the following commands.
+From your repository folder:
 
 ```sh
 conda activate acd
@@ -65,86 +127,96 @@ python -m pip install -r requirements.txt
 python fractal_generator.py
 ```
 
-The starter provides an endpoint helper, fresh seeded runs and basic drawing. The first run prints the next TODO. Implement the input and return contracts in `generate_fractal()`, `growth_rule()` and `accept_segment()` before expecting a result image. Start with both influence controls set to `False`. Choose your parameters, randomness bounds, reference geometries and appearance mapping. An unused hook can explicitly return unchanged growth or accept the candidate.
+The starter provides setup, an endpoint helper, fresh seeded runs and basic drawing. `generate_fractal()`, `growth_rule()` and `accept_segment()` have **TODOs with input/return contracts**. Running the unfinished starter prints the next TODO and produces no result image. Choose your own generation parameters, bounded randomness, reference geometries and appearance mapping. Implement your recursive baseline with both influence controls set to `False` first, then implement the two spatial influences with independent controls for enabling them individually. An unused hook can explicitly return unchanged growth or accept the candidate.
 
-Once the generating TODOs are complete, the script writes `images/starter_tree.png` and `images/starter_tree.json`. **Each run overwrites both files.** Give the image and settings file matching names for each case, such as `baseline`, `A_only`, `B_only` and `combined`.
+Once the generating TODOs are completed, the script saves `images/starter_tree.png` and a settings/scene record in `images/starter_tree.json`. **These fixed filenames are overwritten on every run.** Change both output filenames for each case, or rename the exported PNG/JSON pair before running the next case. Keep four distinct pairs, for example `baseline`, `A_only`, `B_only` and `combined`. Embed the four images with explanatory captions in your `README.md`. No Rhino is needed for A2.
 
-<a id="repository-structure"></a>
+### Suggested Structure
 
-### Starter Files
+- Maintain state variables such as position, heading (angle), current length, and scaling factor.
+- Pass position, heading, length and depth to recursive calls; define where children start and how they inherit or change that state.
+- Employ Shapely for geometric operations like line creation, intersection tests, attractor distance calculations, and containment queries.
+- Structure your code to cleanly separate recursion logic, spatial influence computations, and visualization.
 
-| File or folder | Purpose |
-| --- | --- |
-| [`fractal_generator.py`](fractal_generator.py) | Recursive generator, geometric influences, drawing and export. |
-| [`requirements.txt`](requirements.txt) | Python dependencies. |
-| `README.md` | Your report and four captioned results. |
-| `BRIEF.md` | Course brief. Keep this file and its supplied figure. |
-| `images/` | The supplied brief figure and your four image/settings pairs. |
+## Repository Structure
 
-<a id="instructions"></a>
+```
+Assignment2/
+├── README.md
+├── BRIEF.md
+├── TEMPLATE.md
+├── fractal_generator.py
+├── requirements.txt
+├── images/
+│   ├── fractal1.png
+│   ├── fractal2.png
+│   ├── fractal3.png
+│   ├── fractal4.png
+│   └── (Additional images)
+```
 
-## Implementation Guidance
+Requirements highlight: implement **two spatial influences**, show **baseline / A only / B only / A + B**, record parameters and seeds, and save clean generated images.
 
-<a id="suggested-structure"></a>
+---
 
-### Workflow
+## Instructions
 
-#### From a Recursive Rule to Geometric Influence
+### From a Recursive Rule to Geometric Influence
 
 Plan a small, unmodified baseline first. In the starter, `depth` counts upward from `0`; a branch is generated when `depth <= max_depth`. Identify the base case and the progress toward it before adding spatial rules.
 
 Separate a **query** (for example, distance to an attractor or intersection with an obstacle) from its **response** (for example, adjusted branch length or rejection of a segment). The `growth_rule` and `accept_segment` function contracts identify the possible responses; you implement and connect them in your own recursion. Place your two influences in either or both hooks as appropriate, and explain their input/output contracts. Two copies of the same query/response at different locations do not automatically establish two distinct roles. The supplied `build_design(params, scene)` validates settings, creates a fresh random generator and calls your generating function.
 
-| Parameter | Meaning in the recursive rule |
-| --- | --- |
-| Starting point | Coordinates of the root. |
-| Initial angle | Heading of the first segment. |
-| Angle change | Change in heading at each recursive step. |
-| Length | Length of the first segment. |
-| Length scaling factor | Change in segment length between generations. |
-| Recursion depth | Generation along a branch, starting at 0. `max_depth` is the highest included level. |
+Use a low depth to predict a few branches. For a binary rule creating one segment per accepted call, with no rejection or length stop, inclusive maximum depths 0, 1 and 2 produce 1, 3 and 7 segments. Predict the corresponding small case for your own rule. The supplied settings wrapper limits `max_depth` to 0–10; you must still implement the actual stopping conditions and progress in your recursion. Compare the four required outputs using common view limits. Pruning can change later random draws; disable jitter for a clean comparison and show seeded variation in a small repeatability check, or explain how you control per-branch random values. These checks do not require extra presentation images.
 
-Keep the recursive state (position, heading, length and depth) separate from drawing. Specify where each child starts and how its state changes. Use Shapely to build lines and to query intersections, distances or containment.
+1. **Clone the Repository**
 
-#### Seeded Variation
+   - Open your assigned repository using the link provided by the instructor, then clone it to your local machine using GitHub Desktop or the command line.
 
-For angular variation, add an `angle_jitter` setting. The wrapper supplies the local random generator to your generating functions.
+2. **Set Up Your Environment**
 
-```python
-params["seed"] = 42  # choose and record the seed for this run
-params["angle_jitter"] = 3.0  # example bound in degrees; choose your own
-# Inside your generating functions, use their supplied rng argument:
-variation = rng.uniform(-params["angle_jitter"], params["angle_jitter"])
-```
+   - Ensure all dependencies are installed.
+   - Familiarize yourself with the repository structure.
 
-#### Exporting a Figure
+3. **Implement the Recursive Generator**
 
-Keep an equal aspect ratio and use the same view limits for all four cases. The following example hides the axes and exports a tight image.
+   - Open `fractal_generator.py`.
+   - Define parameters explicitly: starting point, initial angle, angle change, length, length scaling factor, recursion depth.
+   - Implement recursive branching logic that creates line segments and updates position and orientation.
+   - Use Shapely for geometric operations.
+   - Implement two spatial influences with distinct roles. Each query must affect geometry; drawing a reference point or obstacle alone is insufficient.
+   - Map visual appearance attributes (color, stroke thickness) to meaningful signals such as recursion depth or distance to attractors.
 
-```python
-import matplotlib.pyplot as plt
-fig, ax = plt.subplots()
-# ... draw your geometry on ax ...
-ax.set_aspect('equal', adjustable='box')
-ax.axis('off')
-plt.margins(0)
-plt.savefig('images/output.png', bbox_inches='tight', pad_inches=0, dpi=300)
-plt.close(fig)
-```
+4. **Generate and Save Outputs**
 
-### Checks
+   - Run your baseline, A-only, B-only and A + B configurations to generate four related results.
+   - Save each output image in the `images/` folder with descriptive filenames.
+   - Record the parameter sets and random seeds for each output to ensure reproducibility.
 
-- **Recursion depth.** Predict a small case for your rule. A binary rule with one segment per accepted call, no rejections and no length stop produces 1, 3 and 7 segments at inclusive maximum depths 0, 1 and 2. The wrapper limits `max_depth` to 0–10. Implement the stopping condition and progress toward it in your recursion.
-- **Influence on geometry.** Switch each influence on by itself. Point to a branch where the query changed its direction, length or acceptance. For a drawn obstacle, for example, show which branch it stopped or clipped.
-- **Repeatability.** Pruning can change the order of random draws. Disable jitter for the controlled comparison and show seeded variation in a small repeatability check, or explain how you control per-branch random values. You can use the four required presentation images for these checks.
+5. **Documentation**
 
-<a id="advanced-challenges-optional"></a>
+   - Write detailed pseudo-code and explanations in `README.md`.
+   - Describe your recursive functions, geometric influences, and visualization mappings.
+   - Include images of your fractals with commentary.
 
-### Optional Explorations
+6. **Version Control with Git**
 
-Keep the required study two-dimensional. The following ideas are optional extensions of the four-case comparison. Extensions carry no automatic bonus.
+   - Make regular commits with meaningful messages.
+   - Push your commits to the GitHub repository.
 
-#### Extending to 3D Space
+7. **Review and Finalize**
+
+   - Ensure your code is well-commented and clean.
+   - Verify that all generated images are saved correctly.
+   - Double-check your documentation for clarity and completeness.
+
+---
+
+## Advanced Challenges (Optional)
+
+These are optional directions, not additional submission requirements. Keep the core study two-dimensional. Extensions carry no automatic bonus.
+
+### Extending to 3D Space
 
 - **Implement 3D Fractals**:
   - Introduce a Z-axis and modify your recursive function to handle 3D coordinates.
@@ -173,7 +245,7 @@ Keep the required study two-dimensional. The following ideas are optional extens
     fig.show()
     ```
 
-#### Custom Color Schemes
+### Custom Color Schemes
 
 - **Color Based on Depth**:
 
@@ -192,7 +264,7 @@ Keep the required study two-dimensional. The following ideas are optional extens
   - Use color maps to apply gradients along the lines.
   - Consider using libraries like `matplotlib.colors` for advanced color manipulations.
 
-#### Advanced Base Cases for Recursion
+### Advanced Base Cases for Recursion
 
 - Explore alternative termination conditions beyond fixed recursion depth, such as:
   - Proximity to a goal/attractor (terminate when distance < ε).
@@ -200,35 +272,70 @@ Keep the required study two-dimensional. The following ideas are optional extens
   - Curvature/turn-limit based termination (stop when cumulative bend exceeds a budget).
   - Proximity to obstacles or boundaries (terminate or reroute when within a buffer).
 
+---
+
 ## Submission Guidelines
 
-### What to Submit
+- **What to Submit**:
+  - Your `fractal_generator.py` script and any additional scripts.
+  - Completed `README.md` with pseudo-code, explanations, and short report: **copy your completed `TEMPLATE.md` content into `README.md`, replacing its current contents**. Remove unused prompts/placeholders and embed all four result images with captions.
+  - Generated images saved in the `images/` folder.
 
-- Your runnable `fractal_generator.py` and any supporting scripts.
-- Four distinctly named PNG/JSON pairs in `images/`, with the parameters, active influences, scene and seed for each case.
-- Your completed `README.md` with pseudo-code, the short report, four captioned images, the Development Record, source credits and the AI Assistance Record or a statement of non-use.
+- **Submission Checklist**:
+  - [ ] Code runs without errors.
+  - [ ] Code is well-commented and follows best practices (e.g., consistent naming conventions).
+  - [ ] Two meaningful spatial influences are implemented and explained, with safe recursion stopping.
+  - [ ] Appearance mapping (color, stroke thickness) is linked to meaningful signals.
+  - [ ] Four related outputs (baseline / A only / B only / A + B) are saved, with parameters, active influences and seeds recorded.
+  - [ ] `README.md` includes the Development Record, AI Assistance Record or no-AI statement, and source credits.
+  - [ ] The completed template has replaced the starter README; prompts/placeholders are removed and all four images display with captions.
+  - [ ] All changes are committed with meaningful messages.
+  - [ ] All commits are pushed to your GitHub repository.
 
-### Development Record
+---
 
-Use the four cases to show what you expected, what each influence changed on its own, and what happened when you combined them. Explain your final selection and any difficulty you encountered. Refer to the settings and figures already in your report.
+## Evaluation Criteria
 
-### Before You Submit
+- **Implementation of Recursive Functions**
+  - Correct use of recursion in generating fractal patterns using geometric transformations with Shapely.
+  - Your own implemented baseline, stopping conditions, branching rule and parent-to-child state transfer; explain any adaptation from course examples.
+  - Ability to customize parameters and generate different outputs.
 
-- [ ] Run the generator and check that the code, names and comments make your recursive rule and stopping conditions clear.
-- [ ] Verify that the two influences change the geometry and that the appearance mapping communicates the chosen signal.
-- [ ] Open all four image/settings pairs and check that each image displays with its caption in `README.md`.
-- [ ] Check that the report contains the Development Record, source credits and AI disclosure.
-- [ ] Commit regularly with meaningful messages and push the final code, figures and report to your individual repository.
+- **Geometric Influences**
+  - Quality, correctness, and meaningful integration of two spatial influences with distinguishable geometric effects.
+  - Demonstrated understanding of how spatial rules modulate growth.
+
+- **Visualization**
+  - Clear, informative mapping of color/line width/opacity to signals (depth, curvature, distance to features).
+  - Legible composition and export (axes off, tight bounds).
+
+- **Documentation**
+  - Detailed pseudo-code and technical explanations.
+  - Clear discussion of algorithms, parameters, and geometric influences. Feel free to include diagrams to explain your geometric rules.
+  - Inclusion and analysis of generated fractal images.
+
+- **Variety and Control**
+  - Control of one system, demonstrated by the four related outputs and an explained geometric effect.
+  - Reproducibility ensured by recording parameters and random seeds.
+
+- **Use of Git and Version Control**
+  - Regular commits with meaningful messages.
+  - Proper repository structure and organization.
+
+Originality means your explained rule and its effect; research-level novelty is not expected. Be ready to trace your recursion and explain your individual portfolio work orally.
+
+---
 
 ## Resources
 
-- [Original A2 assignment brief](https://github.com/AdvancedComputationalDesign-SDU/Assignment2_Template/blob/4880d27a7683f8699421512c0705171325dcdb6a/BRIEF.md)
-- [Python documentation](https://docs.python.org/3/)
-- [Shapely documentation](https://shapely.readthedocs.io)
-- [Matplotlib documentation](https://matplotlib.org/stable/contents.html)
-- [NumPy documentation](https://numpy.org/doc/)
-- [Plotly documentation for optional interactive plots](https://plotly.com/python/)
-- [L-systems](https://en.wikipedia.org/wiki/L-system)
+- **Python Official Documentation**: [https://docs.python.org/3/](https://docs.python.org/3/)
+- **Shapely Documentation**: [https://shapely.readthedocs.io](https://shapely.readthedocs.io)
+- **Matplotlib Documentation**: [https://matplotlib.org/stable/contents.html](https://matplotlib.org/stable/contents.html)
+- **NumPy Documentation**: [https://numpy.org/doc/](https://numpy.org/doc/)
+- **Plotly Documentation**: [https://plotly.com/python/](https://plotly.com/python/)
+- **L-Systems**: [https://en.wikipedia.org/wiki/L-system](https://en.wikipedia.org/wiki/L-system)
+
+---
 
 ## Academic Integrity and AI Tool Use
 
@@ -247,6 +354,10 @@ Permitted AI use itself attracts no penalty; students using no AI can meet every
 
 Conceptual discussion and feedback are welcome. Your individual submission must represent your decisions and understanding; do not copy another student's solution or share a complete solution for others to submit. The [SDU generative AI rules](https://sdunet.dk/en/undervisning-og-eksamen/uddannelse/vejledning/gai) and course examination rules apply.
 
+---
+
 ## Contact
 
-Email the instructor or use the course forum for questions about the brief. For help with your implementation, include the relevant file or code excerpt, what you tried, and what you observed.
+If you have any questions or need assistance, please reach out to the instructor via email or the course forum.
+
+---

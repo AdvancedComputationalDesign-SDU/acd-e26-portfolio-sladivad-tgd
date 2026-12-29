@@ -1,36 +1,45 @@
 # Assignment 4: Parametric Structural Canopy
 
-![Example Canopy](images/a4_brief_image.jpg)
+![Example Canopy](images/canopy.jpg)
 
 ## Objective
 
-Design a **parametric structural canopy** in Rhino 8 Grasshopper using Python 3 Script components. Use a 2D NumPy heightmap to shape a NURBS roof surface, tessellate it, and generate vertical supports with recursive branching. You may reuse rules from earlier assignments, adapt them, or develop your own.
+In this assignment you will design and generate a **parametric structural canopy** in **Rhino 8 Grasshopper** using **Python 3 Script** components. Combine a **NumPy-driven heightmap** that shapes a NURBS surface, **tessellation** of the resulting surface, and **recursive, branching vertical supports**. You may reuse earlier rules, adapt them, or develop new ones for your canopy.
 
-Connect at least three components and implement at least one canopy component using object-oriented programming (OOP). Present the complete canopy, one controlled comparison, and a detail showing where a support meets its target.
+Use **at least three components** and choose how they connect. Implement **at least one canopy component using object-oriented programming (OOP)**. Present one complete canopy, one controlled comparison, and a detail showing where a support meets its target.
+
+---
 
 ## Table of Contents
 
 - [Learning Goals](#learning-goals)
 - [Tasks](#tasks)
-- [Getting Started](#getting-started)
-- [Implementation Guidance](#implementation-guidance)
+- [Repository Structure](#repository-structure)
+- [Instructions](#instructions)
+- [Integration Challenges](#integration-challenges)
 - [Submission Guidelines](#submission-guidelines)
+- [Evaluation Criteria](#evaluation-criteria)
 - [Resources](#resources)
 - [Academic Integrity and AI Tool Use](#academic-integrity-and-ai-tool-use)
 - [Contact](#contact)
 
+---
+
 ## Learning Goals
 
-- Generate a **parametric canopy surface** in Grasshopper by mapping a NumPy heightmap to elevations in model units with Python 3.
-- Integrate **tessellation and recursive supports**. Use seeded randomness in the branching rules and rhinoscriptsyntax to construct, query and validate the geometry.
-- Use **object-oriented programming** to model a geometric entity whose state informs a decision about the canopy.
-- Explain a **controlled comparison** using recorded parameters, seeded variation and images of the resulting geometry.
+- Practice **parametric modeling** in Grasshopper with **Python 3**.
+- Generate a 2D **heightmap** with **NumPy** and scale its values to shape a NURBS surface in model units.
+- Develop a **tessellation strategy** for the canopy surface.
+- Build **recursive branching** supports with controllable parameters and **seeded randomness**.
+- Use **rhinoscriptsyntax** to construct, query, and validate geometry.
+- Use a Python class to model a geometric entity, its state, and a decision that affects the canopy.
+- Explore **parameterization, reproducibility**, and clear communication of methods and results.
+
+---
 
 ## Tasks
 
-<a id="implement-the-parametric-canopy"></a>
-
-### Implement Your Design
+### Implement the Parametric Canopy
 
 Complete the three design tasks below, using at least one Grasshopper Python 3 component for each. You can add components and choose which geometry and parameters pass between them.
 
@@ -48,121 +57,148 @@ Complete the three design tasks below, using at least one Grasshopper Python 3 c
 
 Use **object-oriented programming (OOP) in at least one part of your canopy definition**. Choose where an object's decisions would affect your design. You may use OOP for both branching and panelization.
 
-You may choose any geometric object for your class. Show what one instance remembers, what its method decides, and where that decision appears in your canopy. See the [optional examples](#optional-explorations) for possible objects.
-
-<a id="generate-and-compare-outputs"></a>
-
-### Compare Results
-
-Present **one controlled comparison**. Change one parameter and keep the other settings and random seed fixed. You can also compare an initial and refined panel layout, or compare procedural and OOP versions of the same A4 branching rule at identical inputs. One of the views can show the complete canopy.
-
-<a id="visualization"></a>
-
-Use clear preview styles. For example, map thickness or color to panel fit or branch depth. Export clean images and include a close-up of one terminal contact with its target.
-
-<a id="documentation"></a>
-
-### Document Your Work
-
-In `README.md`, give pseudo-code, explain your method and include a parameter table with any random seeds. Use your results to show a decision made by your class, how the support meets its target, and how you addressed a challenge.
-
-<a id="instructions"></a>
-
-## Getting Started
-
-### Environment and First Run
-
-Clone your individual assignment repository. Open `parametric_canopy.gh` in Rhino 8 Grasshopper, or adapt an earlier definition. The starter connects the surface output to both Generate Supports and Generate Panels. Its three Python 3 Script components contain the same comments and TODOs as the supplied scripts. Geometry appears as you implement them. Adjust inputs, outputs and connections to suit your canopy.
-
-<a id="repository-structure"></a>
-
-### Starter Files
-
-| File or folder | Purpose |
-| --- | --- |
-| [`parametric_canopy.gh`](parametric_canopy.gh) | Grasshopper definition with the three starter components. |
-| [`surface_generation.py`](surface_generation.py) | Generate the canopy surface. |
-| [`branching_supports.py`](branching_supports.py) | Generate recursive supports. |
-| [`adaptive_panelization.py`](adaptive_panelization.py) | Generate the roof panels. |
-| `README.md` | Your report and documented results. |
-| `BRIEF.md` | Course brief. Keep this file and its supplied figure. |
-| `images/` | The supplied brief figure and your canopy, comparison and attachment views. |
-
-Keep one matching `.py` file for each Grasshopper Python 3 component, including any you add. You can also add Python modules for shared classes or helper functions.
-
-## Implementation Guidance
-
-### Workflow
-
-1. **Connect the components.** Preview the surface, panels and supports together. To attach supports to panel seams or shared vertices, generate the panels first and pass the targets to the supports. The dotted connection shows this option. You can also generate supports first and use their contact points to guide the panel layout.
-
-   ```mermaid
-   flowchart LR
-       accTitle: Canopy component connections
-       accDescr: The surface feeds the panels and supports. The panels can also supply attachment targets to the supports.
-       S[Generate Surface] -->|surface| P[Generate Panels]
-       S -->|surface| B[Generate Supports]
-       P -. optional attachment targets .-> B
-   ```
-
-2. **Set the parameters.** Use Grasshopper sliders and value lists. Record the settings and random seed for each comparison run.
-3. **Export the views.** Use the same viewpoint for the comparison and save the images in `images/` with descriptive filenames.
-
-<a id="integration-challenges"></a>
-
-### Checks
-
-- **Heightmap scaling.** Explain how field samples map onto the footprint and how a height value becomes an elevation. Compare one expected elevation with the lifted point’s Z coordinate in model units.
-- **Support attachment.** Identify the roof surface, panel edge or shared vertex in your close-up. Compare the gap between the branch endpoint and its target with your tolerance in model units. Functions such as `rs.CurveSurfaceIntersection`, `rs.CurveEndPoint` and `rs.CurveClosestPoint` can help check the intended contact.
-- **Object decision.** Trace one decision made by an instance of your class to its effect on the canopy. Check that you can reproduce it with the settings recorded in your report.
-
-<a id="explore-advanced-concepts-optional"></a>
-
-### Optional Explorations
-
-#### Possible Objects for the Canopy
-
-The OOP component can use one of the following objects or a different object that fits your design.
+**Possible agents to explore**
 
 - A **branch agent** owns its start, heading, length and depth. Its method can decide when to produce children, stop or attach. To spread support contacts more evenly, it could use the points where other branches already meet the roof to steer a new tip toward a gap.
 - A **shared grid vertex agent** owns one position used by neighboring panels. It can use their fit to decide whether to move their common corner.
 - A **panel agent** owns a surface region and its fit measurement. It can keep or subdivide that region, taking account of how its edges meet neighboring panels.
 
-#### Branching Rules and Thickness
+You may choose another geometric object. Show what one instance remembers, what its method decides, and where that decision appears in your canopy.
 
-You may explore one of these ideas or choose another geometric relationship that serves your canopy.
+### Generate and Compare Outputs
+
+Present **one controlled comparison**. Change one parameter and keep the other settings and random seed fixed. You can also compare an initial and refined panel layout, or compare procedural and OOP versions of the same A4 branching rule at identical inputs. One of the views can show the complete canopy.
+
+### Visualization
+
+- Use clear preview styles. You can map thickness or color to panel fit or branch depth.
+- Export clean images suitable for documentation. Include a close-up of one terminal contact with its target.
+
+### Explore Advanced Concepts (Optional)
 
 - **Attraction and repulsion** are ideas you might draw on from A2. A repulsion rule might keep an entrance or circulation volume clear, or an attraction rule might guide tips toward the roof, a seam or a shared vertex.
 - **Pruning** can remove terminal branches that reach their growth limit without making contact. Keep branches that still lead to an attached tip.
-- **Geometry thickness.** Give panels or supports physical thickness. For example, use `rs.AddPipe` with a radius that varies by branch depth or `rs.OffsetSurface` for a NURBS panel.
+
+These are possible directions. You may explore a different geometric relationship that serves your design.
+
+### Documentation
+
+- Present a detailed write-up of your project in `README.md` using the structure provided in [TEMPLATE.md](TEMPLATE.md).
+- Include pseudo-code, technical explanations, parameter tables (with any random seeds), and images of your results.
+- Discuss challenges faced and how you addressed them.
+
+---
+
+## Repository Structure
+
+```text
+Assignment4/
+├── README.md                # Final write-up and images
+├── TEMPLATE.md              # Report structure
+├── BRIEF.md                 # Assignment handout (this file)
+├── parametric_canopy.gh     # Grasshopper starter with the three components
+├── surface_generation.py    # Generate Surface
+├── branching_supports.py    # Generate Supports
+├── adaptive_panelization.py # Generate Panels
+├── ...                      # Your additional component scripts or shared modules
+└── images/                  # Output images
+```
+
+Keep one matching `.py` file for each Grasshopper Python 3 component, including any you add. You can also add Python modules for shared classes or helper functions.
+
+---
+
+## Instructions
+
+1. **Clone the Repository**
+   - Clone your individual assignment repository to your local machine.
+
+2. **Set Up Your Environment**
+   - Open [parametric_canopy.gh](parametric_canopy.gh) in Rhino 8 Grasshopper, or adapt an earlier definition. The starter connects the surface output to both Generate Supports and Generate Panels. Its three Python 3 Script components contain the same comments and TODOs as the accompanying files. Geometry will appear as you implement the scripts.
+   - Adjust the suggested inputs, outputs and connections for your canopy. [Surface outline](surface_generation.py) · [Supports outline](branching_supports.py) · [Panels outline](adaptive_panelization.py)
+
+3. **Implement the Canopy**
+   - You may reuse code from previous assignments where it fits your canopy, adapt or improve earlier rules, and write new code for the remaining parts. Preview the surface, panels and supports together. Inspect one terminal connection and trace one decision made by an instance of your chosen class.
+   - To attach supports to seams or shared vertices, generate the panels first and pass the chosen geometry to the supports. Another option is to generate supports first and use their contact points to guide the panel layout. The dotted wire below illustrates the first option.
+
+   ```mermaid
+   flowchart LR
+       S[Generate Surface] -->|surface| P[Generate Panels]
+       S -->|surface| B[Generate Supports]
+       P -. optional attachment targets .-> B
+   ```
+
+4. **Customize Parameters**
+   - Drive parameters via Grasshopper sliders and value lists. Record the settings and seed for each run in your comparison.
+
+5. **Generate & Save Outputs**
+   - Export images to `images/` with descriptive names. Use a consistent viewpoint for the comparison.
+
+6. **Document**
+   - Write your report in **`README.md`** with pseudo-code, parameter tables, discussion of methods, and the resulting images.
+
+7. **Version Control**
+   - Make regular commits with meaningful messages and push to your repository.
+
+8. **Review & Finalize**
+   - Ensure code runs without errors, is readable, and clearly parameterized. Check that each component's code matches its `.py` file. Reopen your Grasshopper definition and reproduce the canopy using the settings in your report.
+
+---
+
+## Integration Challenges
+
+Focus on these specific integration issues and address them in your report.
+
+- **Heightmap → Surface Mapping & Scaling**
+  - Explain how you map field samples onto the footprint and convert a height value into an elevation. For one sample, compare its expected elevation with the Z coordinate of the lifted point in model units.
+- **Branch–Surface Intersections & Graceful Attachment**
+  - Ensure terminal branches meet the chosen roof surface, panel edge or shared vertex. In your attachment detail, identify the target and compare the endpoint gap with your tolerance in model units. Tools such as `rs.CurveSurfaceIntersection`, `rs.CurveEndPoint` and `rs.CurveClosestPoint` can help you check contact with the intended geometry.
+- **Geometry Thickness (Optional)**
+  - Give physical thickness to panels and supports. For example, use `rs.AddPipe` with a radius that varies by branch depth or `rs.OffsetSurface` for a NURBS panel.
+
+---
 
 ## Submission Guidelines
 
-### What to Submit
+**What to Submit**
 
-- Your working Grasshopper definition (`.gh`) and one matching `.py` file for every Python 3 component. Include any extra modules or data files your definition uses.
-- Your completed `README.md` with pseudo-code, explanations, settings, an example of an object’s decision, the Development Record, source credits and the AI Assistance Record or a statement of non-use.
+- Your working Grasshopper definition (`.gh`) and one matching `.py` file for every Grasshopper Python 3 component, including any components you add. Include any additional modules or data files your definition uses.
+- A completed `README.md` with pseudo-code, explanations, settings, one example of an object's decision, and the Development Record and AI Assistance Record (or non-use statement).
 - Images of the complete canopy, the controlled comparison and the checked attachment in `images/`. One figure can serve more than one purpose.
 
-### Development Record
+---
 
-Use your controlled comparison to explain a design decision. Record what you varied, which settings and seed you kept fixed, and how the canopy changed. Refer to your object decision or attachment detail where it helps explain the result.
+## Evaluation Criteria
 
-### Before You Submit
+- **Implementation & Functionality**
+  - A working canopy with a correctly scaled heightmap-driven surface, tessellation, recursive 3D supports and checked terminal contacts.
+- **Object-Oriented Programming**
+  - At least one class models geometric state and uses a method to generate, change or check geometry used by the canopy. Trace one instance and explain the result.
+- **Design Exploration**
+  - A controlled comparison with recorded settings and a clear explanation of what changed or why the results agree.
+- **Technical Understanding**
+  - Sound parameterization, clear pseudo-code and explanations.
+- **Code Quality**
+  - Readability, organization, meaningful names and comments.
+- **Documentation**
+  - Thorough, reproducible `README.md` with images and parameter tables.
+- **Use of Git**
+  - Regular, meaningful commits and an organized repository.
 
-- [ ] Check that each component runs without errors, has readable code with clearly defined parameters, and matches its `.py` file.
-- [ ] Reopen your Grasshopper definition and reproduce the canopy with the settings in your report.
-- [ ] Check that `README.md` displays the complete canopy, the controlled comparison and the checked attachment.
-- [ ] Check that the report includes the object decision, Development Record, sources and AI disclosure.
-- [ ] Make regular commits with meaningful messages and push the final definition, scripts, report and figures to your individual repository.
+---
 
 ## Resources
 
-- [Original A4 assignment brief](https://github.com/AdvancedComputationalDesign-SDU/Assignment4_Template/blob/cd7d270eedc507fc9d2212c90302a074e73ba541/BRIEF.md)
-- [Rhino.Python guides](https://developer.rhino3d.com/guides/rhinopython/)
-- [rhinoscriptsyntax reference](https://developer.rhino3d.com/api/RhinoScriptSyntax/)
-- [Voronoi diagrams](https://en.wikipedia.org/wiki/Voronoi_diagram) and [Delaunay triangulation](https://en.wikipedia.org/wiki/Delaunay_triangulation)
-- [Python tutorial on classes](https://docs.python.org/3/tutorial/classes.html)
+- **Rhino & Grasshopper**
+  - [Rhino.Python Guides](https://developer.rhino3d.com/guides/rhinopython/)
+  - [rhinoscriptsyntax reference](https://developer.rhino3d.com/api/RhinoScriptSyntax/)
+- **Surface Tessellations**
+  - [Voronoi diagrams](https://en.wikipedia.org/wiki/Voronoi_diagram)
+  - [Delaunay triangulation](https://en.wikipedia.org/wiki/Delaunay_triangulation)
+- **Object-Oriented Programming**
+  - [Python tutorial on classes](https://docs.python.org/3/tutorial/classes.html)
+
+---
 
 ## Academic Integrity and AI Tool Use
 
@@ -181,6 +217,10 @@ Permitted AI use itself attracts no penalty; students using no AI can meet every
 
 Conceptual discussion and feedback are welcome. Your individual submission must represent your decisions and understanding; do not copy another student's solution or share a complete solution for others to submit. The [SDU generative AI rules](https://sdunet.dk/en/undervisning-og-eksamen/uddannelse/vejledning/gai) and course examination rules apply.
 
+---
+
 ## Contact
 
-Email the instructor or use the course forum for questions about the brief. For help with your implementation, include the relevant file or code excerpt, what you tried, and what you observed.
+If you have any questions or need assistance, please reach out via email or the course forum.
+
+---

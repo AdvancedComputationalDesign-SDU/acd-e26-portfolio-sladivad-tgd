@@ -1,0 +1,26 @@
+{
+  "parameters": {
+    "start_point": [
+      0.0,
+      0.0
+    ],
+    "angle": 90.0,
+    "length": 40.0,
+    "max_depth": 5,
+    "seed": 17,
+    "influence_a_on": true,
+    "influence_b_on": true,
+    "branch_angle": 45,
+    "branch_angle_2": 15,
+    "strength": 0.1,
+    "target": [
+      50.0,
+      100.0
+    ]
+  },
+  "scene_wkt": {
+    "attractor": "POINT (50 100)"
+  },
+  "segments": 93,
+  "status": "Record your implemented recursive rules and the active influences for this output."
+}
